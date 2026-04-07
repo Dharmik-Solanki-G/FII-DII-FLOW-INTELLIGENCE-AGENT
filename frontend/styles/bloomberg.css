@@ -1,0 +1,275 @@
+/* Bloomberg Terminal Exact Color Palette — FLOWSENSE-IN */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-primary: #0a0e14;
+    --bg-secondary: #0f1520;
+    --bg-tertiary: #141c28;
+    --bg-panel: #0d1117;
+    --border-color: #1e2d40;
+    --border-bright: #2a3f5f;
+
+    --amber: #FF9900;
+    --amber-bright: #FFB233;
+    --amber-dim: #CC7700;
+
+    --green-flow: #00C851;
+    --green-dim: #007A32;
+    --red-flow: #FF3333;
+    --red-dim: #AA1111;
+    --blue-fii: #4A9EFF;
+    --blue-dim: #1A4A8A;
+    --white-net: #E8EDF2;
+
+    --text-primary: #D4E1F0;
+    --text-secondary: #7A9BC0;
+    --text-muted: #4A6080;
+    --text-amber: #FF9900;
+
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-sans: 'IBM Plex Sans', 'Arial', sans-serif;
+}
+
+/* === GLOBAL STREAMLIT OVERRIDES === */
+.stApp {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-mono) !important;
+}
+
+/* Remove Streamlit default padding/header */
+.stApp > header { background: transparent !important; }
+.stDeployButton { display: none !important; }
+#MainMenu { visibility: hidden !important; }
+footer { visibility: hidden !important; }
+
+/* Streamlit block container */
+.block-container {
+    padding: 0.5rem 1rem 1rem 1rem !important;
+    max-width: 100% !important;
+}
+
+/* === BLOOMBERG HEADER === */
+.bloomberg-header {
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--amber);
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.bloomberg-header .logo {
+    color: var(--amber);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bloomberg-header .ticker {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bloomberg-header .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green-flow);
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 4px #00C851; }
+    50% { opacity: 0.4; box-shadow: 0 0 12px #00C851; }
+}
+
+/* === TERMINAL PANELS === */
+.terminal-panel {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-top: 2px solid var(--amber-dim);
+    padding: 12px;
+    font-family: var(--font-mono);
+    margin-bottom: 8px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+.panel-title {
+    color: var(--amber);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.panel-subtitle {
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.panel-live {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--green-flow);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* === DATA DISPLAY === */
+.terminal-number {
+    font-family: var(--font-mono);
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    padding: 4px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.data-key {
+    color: var(--text-muted);
+}
+
+.data-val-pos {
+    color: var(--green-flow);
+    font-weight: 600;
+}
+
+.data-val-neg {
+    color: var(--red-flow);
+    font-weight: 600;
+}
+
+.data-val-neutral {
+    color: var(--amber);
+    font-weight: 600;
+}
+
+/* === NARRATIVE TEXT === */
+.narrative-text {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.65;
+    padding: 10px;
+    background: var(--bg-panel);
+    border-left: 3px solid var(--amber);
+}
+
+/* === ACCURACY CARDS === */
+.accuracy-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    text-align: center;
+}
+
+.accuracy-value {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--amber);
+}
+
+.accuracy-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* === LOADING SPINNER === */
+.stSpinner > div {
+    border-color: var(--amber) transparent transparent transparent !important;
+}
+
+/* === STREAMLIT METRICS OVERRIDE === */
+[data-testid="stMetric"] {
+    background: var(--bg-panel) !important;
+    border: 1px solid var(--border-color) !important;
+    border-top: 2px solid var(--amber-dim) !important;
+    padding: 10px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--amber) !important;
+    font-family: var(--font-mono) !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricDelta"] > div {
+    font-family: var(--font-mono) !important;
+}
+
+/* === COLUMN BORDERS === */
+[data-testid="column"] {
+    padding: 0 4px !important;
+}
+
+/* === TABS === */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+    border-bottom: 2px solid transparent !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--amber) !important;
+    border-bottom: 2px solid var(--amber) !important;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--amber-dim);
+}
